@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "bun vite",
-    "build": "vite build",
+    "build": "bun vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "bun vite preview"
   },
   "dependencies": {
     "aos": "^2.3.4",
