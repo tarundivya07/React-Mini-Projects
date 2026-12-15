@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import PokemonCard from './PokemonCard.jsx'
+import PokeCards from './PokeCards.jsx'
 
 function App() {
   useEffect(() => {
@@ -51,7 +51,7 @@ function App() {
 
   return (
     <main className="app">
-      <PokemonCard />
+      <PokeCards />
     </main>
   )
 }
