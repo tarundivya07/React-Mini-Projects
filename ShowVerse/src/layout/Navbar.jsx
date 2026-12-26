@@ -1,0 +1,91 @@
+import { FiHome, FiInfo } from "react-icons/fi";
+import { NavLink, useFetcher, useSearchParams } from "react-router";
+import { SearchSugg } from "../components/searchSugg";
+import { searchShows } from "../api/show";
+import { useEffect, useState } from "react";
+
+export let Navbar = () => {
+  let [searchQuery, setSearchQuery] = useState("");
+  let [searchResultShows, setSearchResultShows] = useState([]);
+  let [isSearching, setisSearching] = useState(false);
+
+  async function search(e) {
+    let data = await searchShows(searchQuery);
+    setSearchResultShows(data);
+    setisSearching(true);
+  }
+
+  useEffect(() => {
+    search();
+  }, [searchQuery]);
+  
+  useEffect(() => {
+    window.addEventListener("click", (e) => {
+
+if(e.target.closest(".search-suggestions")){
+setisSearching(true);
+console.log("clicked inside the suggestionnnnnnnn");
+}
+else{
+  setisSearching(false);
+  console.log("clicked outside the suggestionnnnnnnn");
+}
+    });
+  }, []);
+
+  return (
+    <header className="site-header">
+      <nav className="navbar page-shell" aria-label="Main navigation">
+        <a className="brand" href="#top">
+          <span className="brand-mark" aria-hidden="true">
+            S
+          </span>
+          ShowVerse
+        </a>
+        <div className="nav-search" role="search">
+          <label className="visually-hidden" htmlFor="show-search">
+            Search shows
+          </label>
+          <input
+            id="show-search"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+            }}
+            type="search"
+            placeholder="Search shows..."
+          />
+          <NavLink
+            className="nav-search-button"
+            to={`/search/shows?q=${searchQuery}`}
+            aria-label="Search shows"
+            onClick={() => {
+              setSearchQuery("");
+            }}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10.8" cy="10.8" r="6.3" />
+              <path d="m15.5 15.5 4.2 4.2" />
+            </svg>
+          </NavLink>
+          {searchQuery.trim() && isSearching &&(
+            <SearchSugg searchResultShows={searchResultShows} />
+          )}
+        </div>
+        <div className="nav-links">
+          <NavLink className="nav-link" to="/#top">
+            <FiHome className="nav-icon" aria-hidden="true" />
+            Home
+          </NavLink>
+          <NavLink className="nav-link" to="/#about">
+            <FiInfo className="nav-icon" aria-hidden="true" />
+            About
+          </NavLink>
+        </div>
+      </nav>
+    </header>
+  );
+};
+// const [urlParams, setUrlParams] = useSearchParams();
+
+//   searchFetcher.load(`/search/shows?q=${searchQuery}`);
