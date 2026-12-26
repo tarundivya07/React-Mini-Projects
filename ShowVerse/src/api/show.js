@@ -7,12 +7,6 @@ let api = axios.create(
   }
 )    
 
-export async function getShows(){
-          let data = await api.get(`/shows?page=0`)
-       console.log(data);
-       console.log(data.data);
-          return data;
-}
 export async function searchShows(searchQuery){
           let data = await api.get(`/search/shows?q=${searchQuery}`)
        console.log("search Data......function",data);
@@ -27,6 +21,12 @@ export async function searchShowsLoader({ request }){
 }
 export async function showDetailsLoader( {params} ){
           let data = await api.get(`/singlesearch/shows?q=${params.showName}&embed[]=seasons&embed[]=episodes`)
-          console.log(data);
+          console.log(data.data);
           return data.data;
 }
+
+ export async function getShows(){
+                 let data = await api.get(`/shows?page=0`)
+                 console.log(data);
+      return data.data;
+    }

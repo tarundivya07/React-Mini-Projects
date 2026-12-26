@@ -1,31 +1,17 @@
-import { NavLink, useSearchParams } from "react-router"
+import { NavLink, useLoaderData, useSearchParams } from "react-router"
 // import { getShows } from "../api/show"
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { ShowCard } from "../components/ShowCard";
 
 export let Shows = () => {
-    let [shows, setShows] = useState([]);
-
-    useEffect(() => {
-        let api = axios.create(
-            {
-                baseURL:`https://api.tvmaze.com`,
-            }
-          )    
-        let getShows = async () => {
-            try {
-                 let data = await api.get(`/shows?page=0`)
-       console.log(data);
-       console.log(data.data);
-       setShows(data.data)
-            } catch (error) {
-                console.log(error)
-                 }
-         
-        }
-        getShows();
-    }, [])
+    // let [shows, setShows] = useState([]);
+    let data = useLoaderData()
+    console.log("shows data ", data);
+    let shows = data;
+    // useEffect(() => {
+    //    setShows(data)
+    // }, [])
          const [urlParams] = useSearchParams();
 const currentPage = Number(urlParams.get("page") || 1);
 console.log(currentPage);

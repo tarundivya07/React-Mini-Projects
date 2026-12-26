@@ -1,7 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router"
 import { Layout } from "./layout";
 import { Shows } from "./Shows";
-import { searchShows, searchShowsLoader, showDetailsLoader } from "../api/show";
+import { getShows, searchShows, searchShowsLoader, showDetailsLoader } from "../api/show";
 import { SearchSugg } from "../components/searchSugg";
 import { SearchResultPage } from "./searchResultPage";
 import { ShowDetails } from "./showDetails";
@@ -15,6 +15,7 @@ export let Router = () => {
             children: [
                 {
                     path: '/',
+            loader: getShows,
                     element: <Shows />,
                     //                    
                 },
