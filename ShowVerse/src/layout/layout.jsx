@@ -9,7 +9,6 @@ import { SearchResultsLoading } from "../components/SearchResultsLoading";
 export let Layout = () => {
     let navigation = useNavigation();
     let isLoading = navigation.state === "loading";
-  console.log(navigation)
 
     return (
         <div className="site-layout" id="top">

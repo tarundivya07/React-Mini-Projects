@@ -901,8 +901,8 @@
 /* Route transition loading state */
 .route-loading {
   display: flex;
-  width: min(100% - 72px, 1280px);
-  min-height: calc(100vh - 158px);
+  width: 100%;
+  min-height: calc(100svh - 158px);
   flex: 1;
   flex-direction: column;
   justify-content: center;
@@ -1124,37 +1124,43 @@
 
 @media (max-width: 760px) {
   .route-loading {
-    min-height: calc(100vh - 158px);
-    padding-block: 42px;
+    min-height: calc(100svh - 158px);
+    padding-block: 34px 42px;
   }
 
   .route-loading-feature {
     grid-template-columns: minmax(125px, 0.65fr) minmax(0, 1fr);
-    gap: 26px;
-    padding: 24px;
+    gap: clamp(18px, 5vw, 26px);
+    padding: clamp(18px, 4vw, 24px);
   }
 }
 
 @media (max-width: 520px) {
   .route-loading {
-    width: calc(100% - 32px);
-    min-height: calc(100vh - 168px);
+    width: 100%;
+    min-height: calc(100svh - 168px);
     justify-content: flex-start;
-    padding-block: 52px 38px;
+    padding-block: 34px 30px;
   }
 
   .route-loading-heading {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .route-loading-heading h1 {
-    max-width: 320px;
+    max-width: 340px;
+    font-size: clamp(32px, 10vw, 42px);
+  }
+
+  .route-loading-heading p {
+    max-width: 300px;
+    font-size: 11px;
   }
 
   .route-loading-feature {
-    grid-template-columns: 92px minmax(0, 1fr);
-    gap: 20px;
-    padding: 18px 14px;
+    grid-template-columns: clamp(82px, 26vw, 92px) minmax(0, 1fr);
+    gap: clamp(14px, 5vw, 20px);
+    padding: 16px 12px;
   }
 
   .route-loading-copy {
@@ -1182,8 +1188,28 @@
   .route-loading-meta i:nth-child(3) { width: 43px; }
 
   .route-loading-action {
-    width: 100px;
+    width: min(100px, 90%);
     height: 34px;
+  }
+
+  .route-loading-status {
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .route-loading-feature {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .route-loading-copy {
+    gap: 12px;
+  }
+
+  .route-loading-meta i:nth-child(3),
+  .route-loading-paragraph i:nth-child(n + 2) {
+    display: none;
   }
 }
 
