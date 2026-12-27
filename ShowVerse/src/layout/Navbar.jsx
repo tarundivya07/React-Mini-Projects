@@ -1,5 +1,5 @@
 import { FiHome, FiInfo } from "react-icons/fi";
-import { NavLink, useFetcher, useSearchParams } from "react-router";
+import { NavLink, useFetcher, useNavigate, useSearchParams } from "react-router";
 import { SearchSugg } from "../components/searchSugg";
 import { searchShows } from "../api/show";
 import { useEffect, useState } from "react";
@@ -33,6 +33,17 @@ else{
     });
   }, []);
 
+let navigate = useNavigate();
+
+function clickedSearch() {
+  console.log(searchQuery)
+    let params = new URLSearchParams({
+        q: searchQuery
+    });
+
+    navigate(`/search/shows?${params.toString()}`);
+    setSearchQuery("");
+}
   return (
     <header className="site-header">
       <nav className="navbar page-shell" aria-label="Main navigation">
@@ -52,22 +63,21 @@ else{
             onChange={(e) => {
               setSearchQuery(e.target.value);
             }}
+            onKeyDown={(e) => { console.log(e.key == "Enter" && clickedSearch())}}
             type="search"
             placeholder="Search shows..."
           />
-          <NavLink
+          <button
+          type="button"
             className="nav-search-button"
-            to={`/search/shows?q=${searchQuery}`}
             aria-label="Search shows"
-            onClick={() => {
-              setSearchQuery("");
-            }}
+           onClick={clickedSearch}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <circle cx="10.8" cy="10.8" r="6.3" />
               <path d="m15.5 15.5 4.2 4.2" />
             </svg>
-          </NavLink>
+          </button>
           {searchQuery.trim() && isSearching &&(
             <SearchSugg searchResultShows={searchResultShows} />
           )}
