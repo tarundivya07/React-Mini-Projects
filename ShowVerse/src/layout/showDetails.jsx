@@ -1,8 +1,9 @@
 import { FiArrowLeft, FiCalendar, FiClock, FiGlobe, FiStar } from "react-icons/fi";
-import { NavLink, useLoaderData } from "react-router";
+import { NavLink, useLoaderData, useNavigate } from "react-router";
 
 export let ShowDetails = () => {
     const show = useLoaderData();
+    const navigate = useNavigate();
     const seasons = show?._embedded?.seasons || [];
     const episodes = show?._embedded?.episodes || [];
 
@@ -11,9 +12,9 @@ export let ShowDetails = () => {
             <main className="show-detail show-detail-empty page-shell">
                 <p className="show-detail-kicker">No result</p>
                 <h1>We could not find this show.</h1>
-                <NavLink className="show-detail-back" to="/">
+                <button className="show-detail-back" type="button" onClick={() => navigate(-1)}>
                     <FiArrowLeft aria-hidden="true" /> Back to shows
-                </NavLink>
+                </button>
             </main>
         );
     }
@@ -40,9 +41,9 @@ export let ShowDetails = () => {
                 <div className="show-detail-backdrop-shade" />
 
                 <div className="show-detail-hero-inner page-shell">
-                    <NavLink className="show-detail-back" to="/">
+                    <button className="show-detail-back" type="button" onClick={() => navigate(-1)}>
                         <FiArrowLeft aria-hidden="true" /> Back to shows
-                    </NavLink>
+                    </button>
 
                     <div className="show-detail-layout">
                         <div className="show-detail-poster">

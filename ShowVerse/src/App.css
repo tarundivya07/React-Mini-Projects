@@ -630,25 +630,44 @@
 
 .show-detail-back {
   display: inline-flex;
+  min-height: 40px;
   align-items: center;
   gap: 8px;
   width: fit-content;
-  color: #b9bbb8;
+  padding: 0 15px 0 12px;
+  border: 1px solid rgba(235, 237, 242, 0.16);
+  border-radius: 999px;
+  background: rgba(16, 19, 25, 0.48);
+  color: #d2d1cb;
+  cursor: pointer;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: color 180ms ease, transform 180ms ease;
+  backdrop-filter: blur(10px);
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .show-detail-back svg {
   width: 16px;
   height: 16px;
+  transition: transform 180ms ease;
 }
 
 .show-detail-back:hover {
+  border-color: rgba(225, 91, 66, 0.6);
+  background: rgba(225, 91, 66, 0.12);
   color: #e15b42;
   transform: translateX(-3px);
+}
+
+.show-detail-back:hover svg {
+  transform: translateX(-2px);
+}
+
+.show-detail-back:focus-visible {
+  outline: 2px solid #e15b42;
+  outline-offset: 3px;
 }
 
 .show-detail-layout {
