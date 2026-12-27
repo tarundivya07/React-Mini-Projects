@@ -9,13 +9,26 @@
   font-weight: 400;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
 html { min-width: 320px; scroll-behavior: smooth; }
 body { min-width: 320px; min-height: 100vh; margin: 0; }
 button, a, [role="button"] {
-  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+  cursor: pointer;
+  transition: filter 90ms ease, opacity 90ms ease;
+}
+button:active,
+a:active,
+[role="button"]:active {
+  filter: brightness(0.76) saturate(0.85);
+}
+button:disabled,
+button[disabled] {
+  cursor: not-allowed;
 }
 button, a {
   outline: none;
