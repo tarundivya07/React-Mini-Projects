@@ -15,6 +15,11 @@ export let Layout = () => {
             <Navbar />
             {isLoading ? (navigation.location.pathname.startsWith("/show/") ? <RouteLoading /> :
             navigation.location.pathname.startsWith("/search/shows") ? <SearchResultsLoading /> :
+            navigation.location.pathname.startsWith("/shows-by-genre/") ? <SearchResultsLoading
+                label="Genre archive"
+                heading="Finding shows by genre"
+                status="Matching the catalogue"
+            /> :
             navigation.location.pathname === "/" && <SearchResultsLoading />) : <Outlet />}
             <Footer />
             <ScrollRestoration />

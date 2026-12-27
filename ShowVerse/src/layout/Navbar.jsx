@@ -4,10 +4,36 @@ import { SearchSugg } from "../components/searchSugg";
 import { searchShows } from "../api/show";
 import { useEffect, useState } from "react";
 
+const genres = [
+  "Drama",
+  "Comedy",
+  "Action",
+  "Crime",
+  "Thriller",
+  "Romance",
+  "Adventure",
+  "Mystery",
+  "Fantasy",
+  "Science-Fiction",
+  "Horror",
+  "Supernatural",
+  "Family",
+  "Anime",
+  "Espionage",
+  "History",
+  "Legal",
+  "Medical",
+  "Music",
+  "Sports",
+  "War",
+  "Western",
+];
+
 export let Navbar = () => {
   let [searchQuery, setSearchQuery] = useState("");
   let [searchResultShows, setSearchResultShows] = useState([]);
   let [isSearching, setisSearching] = useState(false);
+  let [showAllGenres, setShowAllGenres] = useState(false);
 
   async function search(e) {
     let data = await searchShows(searchQuery);
@@ -83,16 +109,51 @@ function clickedSearch() {
           )}
         </div>
         <div className="nav-links">
-          <NavLink className="nav-link" to="/#top">
+         <NavLink
+            className={({ isActive }) =>
+              `nav-link${isActive && (location.hash === "" || location.hash === "#top") ? " nav-link-current" : ""}`
+            }
+            to="/#top"
+          >
             <FiHome className="nav-icon" aria-hidden="true" />
             Home
           </NavLink>
-          <NavLink className="nav-link" to="/#about">
+          <NavLink className="nav-link" to="#about">
             <FiInfo className="nav-icon" aria-hidden="true" />
             About
           </NavLink>
         </div>
       </nav>
+      <div className="header-genres">
+        <div className={`header-genres-inner page-shell${showAllGenres ? " is-expanded" : ""}`}>
+          <span className="header-genres-label">GENRES</span>
+          <ul
+            className={`header-genre-list${showAllGenres ? " is-expanded" : ""}`}
+            id="header-genre-list"
+            aria-label="Genres"
+          >
+            {genres.map((genre) => (
+              <li className="header-genre-item" key={genre}>
+                <NavLink
+                  className={({ isActive }) => `header-genre-chip${isActive ? " header-genre-chip-active" : ""}`}
+                  to={`/shows-by-genre/${encodeURIComponent(genre)}`}
+                >
+                  {genre}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <button
+            className="header-genres-toggle"
+            type="button"
+            aria-expanded={showAllGenres}
+            aria-controls="header-genre-list"
+            onClick={() => setShowAllGenres((expanded) => !expanded)}
+          >
+            {showAllGenres ? "Show less −" : "Show more +"}
+          </button>
+        </div>
+      </div>
     </header>
   );
 };

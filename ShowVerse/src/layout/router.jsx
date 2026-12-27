@@ -5,6 +5,7 @@ import { getShows, searchShows, searchShowsLoader, showDetailsLoader } from "../
 import { SearchSugg } from "../components/searchSugg";
 import { SearchResultPage } from "./searchResultPage";
 import { ShowDetails } from "./showDetails";
+import { GenreShows } from "./genreShow";
 
 export let Router = () => {
 
@@ -28,7 +29,12 @@ export let Router = () => {
                     path: "/show/:showName",
                     loader: showDetailsLoader,
                     element: <ShowDetails />
-                }
+                },
+                {
+                    path: "shows-by-genre/:genre",
+                    loader: getShows,
+                    element: <GenreShows />
+                },
             ]
         }
     ]);

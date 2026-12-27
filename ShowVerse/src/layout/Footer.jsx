@@ -27,7 +27,7 @@ export let Footer = () => {
             </section>
             <div className="page-shell footer-content">
                 <span className="footer-copy">© 2026 SHOWVERSE · MADE FOR YOUR NEXT GOOD WATCH</span>
-                <NavLink className="footer-link" to="/#top">Back to top ↑</NavLink>
+                <NavLink className="footer-link" to="#top">Back to top ↑</NavLink>
             </div>
         </footer>
     )

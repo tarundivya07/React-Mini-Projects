@@ -1,17 +1,15 @@
 import { NavLink, useLoaderData, useSearchParams } from "react-router"
 // import { getShows } from "../api/show"
-import { useEffect, useState } from "react";
-import axios from "axios";
 import { ShowCard } from "../components/ShowCard";
 
 export let Shows = () => {
-    // let [shows, setShows] = useState([]);
     let data = useLoaderData()
-    console.log("shows data ", data);
+    console.log("shows page data ", data);
     let shows = data;
-    // useEffect(() => {
-    //    setShows(data)
-    // }, [])
+
+//    const genres = [...new Set(shows.flatMap(show => show.genres ?? []))].sort();
+// console.log("gernes",genres);
+
          const [urlParams] = useSearchParams();
 const currentPage = Number(urlParams.get("page") || 1);
 console.log(currentPage);

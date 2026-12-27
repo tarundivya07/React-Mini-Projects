@@ -24,7 +24,6 @@ export async function showDetailsLoader( {params} ){
           console.log(data.data);
           return data.data;
 }
-
  export async function getShows(){
                  let data = await api.get(`/shows?page=0`)
                  console.log(data);
