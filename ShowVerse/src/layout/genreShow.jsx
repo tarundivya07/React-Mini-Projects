@@ -1,5 +1,6 @@
 import { useLoaderData, useParams } from "react-router";
 import { ShowCard } from "../components/ShowCard";
+import { Pagination } from "../components/Pagination";
 
 export let GenreShows = () => {
     const shows = useLoaderData();
@@ -24,11 +25,7 @@ export let GenreShows = () => {
             </header>
 
             {filteredShows.length > 0 ? (
-                <div className="search-results-grid">
-                    {filteredShows.map((show) => (
-                        <ShowCard key={show.id} show={show} />
-                    ))}
-                </div>
+            <Pagination shows = {filteredShows} containerClassName="search-results-grid" />
             ) : (
                 <div className="search-results-empty">
                     <span aria-hidden="true">0</span>
