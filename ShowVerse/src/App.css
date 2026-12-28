@@ -1123,8 +1123,6 @@
 /* Route transition loading state */
 .route-loading {
   display: flex;
-  width: 100%;
-  min-height: calc(100svh - 158px);
   flex: 1;
   flex-direction: column;
   justify-content: center;
@@ -1346,7 +1344,6 @@
 
 @media (max-width: 760px) {
   .route-loading {
-    min-height: calc(100svh - 158px);
     padding-block: 34px 42px;
   }
 
@@ -1359,10 +1356,8 @@
 
 @media (max-width: 520px) {
   .route-loading {
-    width: 100%;
-    min-height: calc(100svh - 168px);
     justify-content: flex-start;
-    padding-block: 34px 30px;
+    padding-block: 26px 24px;
   }
 
   .route-loading-heading {
@@ -1380,12 +1375,18 @@
   }
 
   .route-loading-feature {
-    grid-template-columns: clamp(82px, 26vw, 92px) minmax(0, 1fr);
-    gap: clamp(14px, 5vw, 20px);
-    padding: 16px 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .route-loading-poster {
+    width: min(58%, 220px);
+    margin-left: 12px;
   }
 
   .route-loading-copy {
+    width: 100%;
     gap: 14px;
   }
 
@@ -1420,11 +1421,6 @@
 }
 
 @media (max-width: 360px) {
-  .route-loading-feature {
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 12px;
-  }
-
   .route-loading-copy {
     gap: 12px;
   }
