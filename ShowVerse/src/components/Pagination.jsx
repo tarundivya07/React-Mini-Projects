@@ -6,10 +6,10 @@ export let Pagination = ({shows, containerClassName}) => {
 const currentPage = Number(urlParams.get("page") || 1);
 console.log(currentPage);
         let perPageShows = shows.slice(
-            (currentPage * 10) - 10, (currentPage * 10)
+            (currentPage * 30) - 30, (currentPage * 30)
         )
             let page = [];   
-    let totalNumOfPage = Math.ceil(shows.length / 10);
+    let totalNumOfPage = Math.ceil(shows.length / 30);
     console.log(totalNumOfPage);
 
     if (totalNumOfPage <= 7) {
