@@ -1,4 +1,5 @@
 import { useLoaderData, useParams } from "react-router";
+import { useEffect } from "react";
 import { ShowCard } from "../components/ShowCard";
 import { Pagination } from "../components/Pagination";
 
@@ -10,6 +11,10 @@ export let GenreShows = () => {
             (showGenre) => showGenre.toLowerCase() === genre.toLowerCase()
         )
     );
+
+    useEffect(() => {
+        document.title = genre ? `${genre} Shows - ShowVerse` : "Genre Shows - ShowVerse";
+    }, [genre]);
 
     return (
         <main className="search-results page-shell">

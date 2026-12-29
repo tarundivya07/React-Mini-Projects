@@ -1,10 +1,15 @@
 import { useLoaderData, useSearchParams } from "react-router";
+import { useEffect } from "react";
 import { ShowCard } from "../components/ShowCard";
 
 export let SearchResultPage = () => {
     let searchResultShows = useLoaderData();
     let [searchParams] = useSearchParams();
     let query = searchParams.get("q")?.trim() || "";
+
+    useEffect(() => {
+        document.title = query ? `Search: ${query} - ShowVerse` : "Search - ShowVerse";
+    }, [query]);
 
     return (
         <main className="search-results page-shell">

@@ -1,4 +1,5 @@
 import { NavLink, useLoaderData, useSearchParams } from "react-router"
+import { useEffect } from "react";
 // import { getShows } from "../api/show"
 import { ShowCard } from "../components/ShowCard";
 import { Pagination } from "../components/Pagination";
@@ -7,6 +8,10 @@ export let Shows = () => {
     let data = useLoaderData()
     console.log("shows page data ", data);
     let shows = data;
+
+    useEffect(() => {
+        document.title = "ShowVerse";
+    }, []);
 
         
     

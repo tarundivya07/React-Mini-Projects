@@ -1,5 +1,6 @@
 import { FiArrowLeft, FiCompass, FiHome, FiTv } from "react-icons/fi";
 import { Link, useLocation, useNavigate } from "react-router";
+import { useEffect } from "react";
 
 const QUICK_GENRES = [
     "Drama",
@@ -13,6 +14,10 @@ const QUICK_GENRES = [
 export let NotFound = () => {
     const navigate = useNavigate();
     const { pathname } = useLocation();
+
+    useEffect(() => {
+        document.title = "Page Not Found - ShowVerse";
+    }, []);
 
     return (
         <main className="not-found-page">

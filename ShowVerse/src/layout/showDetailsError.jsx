@@ -1,5 +1,6 @@
 import { FiAlertTriangle, FiArrowLeft, FiRefreshCw } from "react-icons/fi";
 import { isRouteErrorResponse, useNavigate, useRevalidator, useRouteError } from "react-router";
+import { useEffect } from "react";
 
 export let ShowDetailsError = () => {
     const error = useRouteError();
@@ -7,6 +8,10 @@ export let ShowDetailsError = () => {
     const revalidator = useRevalidator();
     const status = isRouteErrorResponse(error) ? error.status : error?.response?.status;
     const isNotFound = status === 404;
+
+    useEffect(() => {
+        document.title = isNotFound ? "Show Not Found - ShowVerse" : "Show Error - ShowVerse";
+    }, [isNotFound]);
 
     return (
         <main className="show-detail show-detail-error">

@@ -1,11 +1,16 @@
 import { FiArrowLeft, FiCalendar, FiClock, FiGlobe, FiStar } from "react-icons/fi";
 import { NavLink, useLoaderData, useNavigate } from "react-router";
+import { useEffect } from "react";
 
 export let ShowDetails = () => {
     const show = useLoaderData();
     const navigate = useNavigate();
     const seasons = show?._embedded?.seasons || [];
     const episodes = show?._embedded?.episodes || [];
+
+    useEffect(() => {
+        document.title = show?.name ? `${show.name} - ShowVerse` : "ShowVerse";
+    }, [show?.name]);
 
     if (!show) {
         return (
