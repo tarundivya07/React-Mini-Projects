@@ -16,6 +16,25 @@
 
 html { min-width: 320px; scroll-behavior: smooth; }
 body { min-width: 320px; min-height: 100vh; margin: 0; }
+* {
+  scrollbar-color: #e15b42 #101319;
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #101319;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid #101319;
+  border-radius: 999px;
+  background: #e15b42;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f0785d;
+}
 button, a, [role="button"] {
   touch-action: manipulation;
   cursor: pointer;

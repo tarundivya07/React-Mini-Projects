@@ -145,7 +145,7 @@
 
 .search-suggestions-heading { display: flex; align-items: center; justify-content: space-between; padding: 14px 15px 10px; color: #999da3; font-size: 9px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; }
 .search-suggestions-count { display: grid; min-width: 21px; height: 21px; place-items: center; border: 1px solid #75483f; border-radius: 50%; color: var(--accent); font-size: 9px; letter-spacing: 0; }
-.search-suggestions-list { max-height: min(390px, calc(100vh - 150px)); overflow-y: auto; padding: 0 6px 6px; scrollbar-color: #d2d4ca transparent; scrollbar-width: thin; }
+.search-suggestions-list { max-height: min(390px, calc(100vh - 150px)); overflow-y: auto; padding: 0 6px 6px; scrollbar-color: var(--accent) #191e27; scrollbar-width: thin; }
 .search-suggestion { display: flex; min-height: 72px; align-items: center; gap: 12px; padding: 9px; border-top: 1px solid #292e36; transition: background 160ms ease; }
 .search-suggestion:hover { border-radius: 8px; background: #242a33; }
 .search-suggestion-poster { display: grid; width: 38px; height: 52px; flex: none; overflow: hidden; place-items: center; border-radius: 5px; background: linear-gradient(145deg, #3c3031, #272d33); color: var(--accent); font-family: Georgia, serif; font-size: 19px; }
